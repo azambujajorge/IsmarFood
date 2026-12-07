@@ -1,39 +1,48 @@
-let pedido = [];
+// CARRINHO
+let pedido = JSON.parse(localStorage.getItem("pedido")) || [];
 
+// ADICIONAR PRODUTO
 function adicionar(nome, preco) {
     pedido.push({
         nome: nome,
         preco: preco
     });
-
-    atualizarPedido();
+    localStorage.setItem("pedido", JSON.stringify(pedido));
+    atualizarContador();
+    alert(nome + " adicionado ao carrinho!");
 }
 
-function atualizarPedido() {
+// CONTADOR NO MENU
+function atualizarContador() {
+    const contador = document.getElementById("contador-carrinho");
+    if (contador) {
+        contador.innerText = pedido.length;
+    }
+}
+
+// EXIBIR CARRINHO
+function mostrarCarrinho() {
     const lista = document.getElementById("lista");
     const total = document.getElementById("total");
-
     if (!lista || !total) {
         return;
     }
 
     lista.innerHTML = "";
-
     let valorTotal = 0;
-
     pedido.forEach(function(item, index) {
-
         valorTotal += item.preco;
-
         lista.innerHTML += `
+
             <div class="item-pedido">
                 <strong>${item.nome}</strong>
-                - R$ ${item.preco.toFixed(2).replace(".", ",")}
+                - R$ ${item.preco
+                    .toFixed(2)
+                    .replace(".", ",")}
 
-                <button onclick="remover(${index})">
-                    Remover
-                </button>
+                <button onclick="remover(${index})">Remover</button>
             </div>
+            <br>
         `;
     });
 
@@ -41,18 +50,29 @@ function atualizarPedido() {
         lista.innerHTML = "Nenhum produto adicionado.";
     }
 
-    total.innerText = valorTotal.toFixed(2).replace(".", ",");
+    total.innerText = valorTotal .toFixed(2) .replace(".", ",");
 }
 
+// REMOVER ITEM
 function remover(index) {
     pedido.splice(index, 1);
-    atualizarPedido();
+    localStorage.setItem("pedido", JSON.stringify(pedido));
+    mostrarCarrinho();
+    atualizarContador();
 }
 
-function enviarPedido() {
+// LIMPAR CARRINHO
+function limparCarrinho() {
+    pedido = [];
+    localStorage.setItem("pedido", JSON.stringify(pedido));
+    mostrarCarrinho();
+    atualizarContador();
+}
 
+// FINALIZAR PEDIDO
+function enviarPedido() {
     if (pedido.length === 0) {
-        alert("Adicione algum produto ao pedido!");
+        alert("Adicione produtos ao carrinho.");
         return;
     }
 
@@ -63,51 +83,37 @@ function enviarPedido() {
     const observacao = document.getElementById("observacao").value.trim();
 
     if (nome === "" || telefone === "" || endereco === "") {
-        alert("Preencha nome, telefone e endereço.");
+        alert("Preencha todos os dados.");
         return;
     }
 
-    let mensagem = "Olá! Quero fazer um pedido.\n\n";
-
-    mensagem += " PEDIDO:\n";
-
+    let mensagem = "Olá! Gostaria de fazer um pedido.%0A%0A";
     let total = 0;
-
     pedido.forEach(function(item) {
-
-        mensagem +=
-            "• " +
-            item.nome +
-            " - R$ " +
-            item.preco.toFixed(2).replace(".", ",") +
-            "\n";
-
+        mensagem += "• " + item.nome + " - R$ " + item.preco
+            .toFixed(2)
+            .replace(".", ",") + "%0A";
         total += item.preco;
     });
 
-    mensagem +=
-        "\n💰 Total: R$ " +
-        total.toFixed(2).replace(".", ",") +
-        "\n\n";
+    mensagem += "%0A💰 Total: R$ " + total
+        .toFixed(2)
+        .replace(".", ",");
 
-    mensagem += " Nome: " + nome + "\n";
-    mensagem += " Telefone: " + telefone + "\n";
-    mensagem += " Endereço: " + endereco + "\n";
-    mensagem += " Pagamento: " + pagamento + "\n";
-    mensagem += " Observação: " + (observacao || "Nenhuma");
+    mensagem += "%0A%0A Nome: " + nome;
+    mensagem += "%0A Telefone: " + telefone;
+    mensagem += "%0A Endereço: " + endereco;
+    mensagem += "%0A Pagamento: " + pagamento;
+    mensagem += "%0A Observação: " + (observacao || "Nenhuma");
 
-    const numero = "5553999999999";
-
-    const url =
-        "https://wa.me/" +
-        numero +
-        "?text=" +
-        encodeURIComponent(mensagem);
-
+    const numero = "555340028922";
+    const url = "https://wa.me/" + numero + "?text=" + mensagem;
     window.open(url, "_blank");
 }
 
-// Aguarda o HTML carregar antes de atualizar o pedido
+// INICIALIZAÇÃO
 document.addEventListener("DOMContentLoaded", function() {
-    atualizarPedido();
-});
+        atualizarContador();
+        mostrarCarrinho();
+    }
+);

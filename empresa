@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Nós - IsmarFood</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- MENU -->
+    <header>
+        <h2>IsmarFood</h2>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="promocoes.html">Promoções PIX</a>
+            <a href="cardapio.html">Cardápio</a>
+            <a href="pedidos.html">Meus Pedidos</a>
+            <a href="empresa.html">Sobre Nós</a>
+        </nav>
+    </header>
+
+    <!-- APRESENTAÇÃO -->
+    <section class="inicio">
+        <h1>Sobre a IsmarFood</h1>
+        <p> Mais do que uma lancheria, uma experiência de sabor.</p>
+    </section>
+
+    <!-- HISTÓRIA -->
+    <section>
+        <h2>Nossa História</h2>
+        <p>A IsmarFood nasceu com o objetivo de oferecer refeições rápidas, saborosas e de qualidade para toda a família.</p>
+        <p>Trabalhamos com ingredientes selecionados, atendimento diferenciado e muito carinho em cada pedido.</p>
+    </section>
+
+    <!-- MISSÃO -->
+    <section>
+        <h2>Nossa Missão</h2>
+        <p>Servir alimentos de qualidade e proporcionar uma experiência agradável para todos os clientes. </p>
+    </section>
+
+    <!-- LOCALIZAÇÃO -->
+    <section>
+        <h2>Onde Estamos</h2>
+        <p>Praça 20 de Setembro, 455 Centro - Pelotas/RS</p>
+
+        <iframe src="https://www.google.com/maps?q=Praça%2020%20de%20Setembro%20455%20Pelotas%20RS&output=embed" 
+        width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy">
+        </iframe>
+    </section>
+
+    <!-- CONTATO -->
+    <section>
+        <h2>Contato</h2>
+        <p>(53) 4002-8922</p>
+        <p>contato@ismarfood.com.br</p>
+    </section>
+
+    <!-- SUGESTÕES -->
+    <section>
+        <h2>Envie uma Sugestão</h2>
+        <input type="text" placeholder="Seu nome">
+        <textarea placeholder="Digite sua sugestão"></textarea>
+        <button class="botao">Enviar Sugestão</button>
+    </section>
+
+    <!-- AVALIAÇÃO -->
+    <section>
+        <h2>Avalie a IsmarFood</h2>
+        <input type="text" placeholder="Seu nome">
+        <select>
+            <option>5 Estrelas</option>
+            <option>4 Estrelas</option>
+            <option>3 Estrelas</option>
+            <option>2 Estrelas</option>
+            <option>1 Estrela</option>
+        </select>
+
+        <textarea placeholder="Escreva sua avaliação"></textarea>
+        <button class="botao">Enviar Avaliação</button>
+    </section>
+
+    <!-- AVALIAÇÕES FICTÍCIAS -->
+    <section>
+        <h2>O que nossos clientes dizem</h2>
+        <div class="produto">
+            <h3>⭐⭐⭐⭐⭐</h3>
+            <p>Melhor hambúrguer da cidade!</p>
+            <strong>Carlos M.</strong>
+        </div>
+        <br>
+        <div class="produto">
+            <h3>⭐⭐⭐⭐⭐</h3>
+            <p>Entrega rápida e lanche excelente.</p>
+            <strong>Mariana S.</strong>
+        </div>
+        <br>
+        <div class="produto">
+            <h3>⭐⭐⭐⭐</h3>
+            <p>Ótimo atendimento e preço justo.</p>
+            <strong>Pedro R.</strong>
+        </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <p>Faça seu pedido: (53) 4002-8922</p>
+        <p>Praça 20 de Setembro, 455 Centro - Pelotas/RS</p>
+        <p>Email: contato@ismarfood.com.br</p>
+        <br>
+        <p>© IsmarFood 2026</p>
+    </footer>
+</body>
+</html>
