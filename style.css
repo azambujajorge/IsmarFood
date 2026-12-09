@@ -1,93 +1,91 @@
+/* VARIÁVEIS */
+:root {
+    --cor-primaria: #d35400;
+    --cor-secundaria: #ffe0b2;
+    --cor-texto: #333333;
+    --cor-fundo: #fff8f0;
+    --cor-card: #ffffff;
+    --cor-rodape: #2c3e50;
+    --espacamento: 20px;
+    --sombra: 0 3px 12px rgba(0,0,0,.12);
+}
+
 /* RESET */
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 /* BODY */
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background-color: #fff8f0;
-    color: #333;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
     line-height: 1.6;
+    text-align: center;
 }
 
-/* MENU */
+/* HEADER */
 header {
-    background-color: #d35400;
+    background: var(--cor-primaria);
     color: white;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 40px;
+    padding: var(--espacamento);
+    text-align: center;
 }
 
 header h2 {
-    font-size: 28px;
+    font-size: 2rem;
+    text-align: center;
 }
 
+/* MENU */
 nav {
     display: flex;
     gap: 20px;
-    align-items: center;
 }
 
 nav a {
-    text-decoration: none;
     color: white;
+    text-decoration: none;
     font-weight: bold;
-    padding: 10px;
-    border-radius: 5px;
+    white-space: nowrap;
     transition: 0.3s;
 }
 
 nav a:hover {
+    text-decoration: underline;
     background: rgba(255,255,255,.2);
 }
 
 /* BANNER */
 .inicio {
+    background: var(--cor-secundaria);
     text-align: center;
     padding: 100px 20px;
-    background-color: #ffe0b2;
 }
 
 .inicio h1 {
-    font-size: 48px;
+    font-size: 3rem;
     margin-bottom: 20px;
+    text-align: center;
 }
 
 .inicio p {
-    font-size: 20px;
+    font-size: 1.2rem;
     margin-bottom: 25px;
-}
-
-/* BOTÃO */
-.botao {
-    background-color: #d35400;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 12px 25px;
-    cursor: pointer;
-    font-size: 16px;
-    transition: 0.3s;
-}
-
-.produto button {
-    display: block;
-    margin: 0 auto;
-}
-
-.botao:hover {
-    background-color: #a84300;
-    transform: scale(1.05);
+    text-align: center;
 }
 
 /* SEÇÕES */
 section {
-    padding: 50px 8%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 20px;
+    text-align: center;
 }
 
 section h2 {
@@ -101,42 +99,205 @@ section h2 {
     flex-wrap: wrap;
     justify-content: center;
     gap: 25px;
+    text-align: center;
 }
 
 .produto {
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 5px 15px rgba(0,0,0,.15);
+    background: var(--cor-card);
+    width: 320px;
     padding: 20px;
+    border-radius: 12px;
     text-align: center;
+    box-shadow: var(--sombra);
+    transition: .3s;
 }
 
 .produto:hover {
     transform: translateY(-8px);
-}
-
-.produto h3 {
-    margin: 15px 0;
-}
-
-.produto p {
-    margin-bottom: 15px;
-}
-
-.preco {
     text-align: center;
-    font-size: 22px;
-    font-weight: bold;
-    color: #d35400;
-    margin-bottom: 15px;
 }
 
-/* IMAGENS */
 .imagem-produto {
     width: 100%;
     height: 180px;
     object-fit: cover;
     border-radius: 10px;
+}
+
+/* FIGURE */
+figure {
+    margin-bottom: 15px;
+}
+
+figcaption {
+    margin-top: 10px;
+    font-style: italic;
+    font-size: .9rem;
+}
+
+/* PREÇOS */
+.preco {
+    color: var(--cor-primaria);
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+/* BOTÕES */
+.botao {
+    border: none;
+    background: var(--cor-primaria);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: .3s;
+    font-size: 16px;
+}
+
+.botao:hover {
+    opacity: .9;
+    transform: scale(1.05);
+    background-color: #a84300;
+}
+
+/* TABELAS */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    text-align: center;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background: var(--cor-primaria);
+    color: white;
+    text-align: center;
+}
+
+/* FORMULÁRIOS */
+form {
+    max-width: 900px;
+    margin: auto;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+textarea {
+   min-height: 120px;
+   resize: vertical;
+
+}
+
+/* EMPRESA */
+.empresa-centralizada {
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.contato-centralizado {
+    text-align: center;
+}
+
+/* PEDIDOS */
+.total-pedido {
+    text-align: center;
+    font-size: 1.5rem;
+    margin: 20px 0;
+}
+
+.acoes-carrinho {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.finalizar {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.tipo-pedido {
+    text-align: center;
+}
+
+/* ASIDE */
+aside {
+    background: #fff2d8;
+    border-left: 5px solid var(--cor-primaria);
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 900px;
+}
+
+/* MAPA */
+iframe {
+    border-radius: 10px;
+    margin-top: 20px;
+    max-width: 100%;
+}
+
+/* RODAPÉ */
+footer {
+    background: var(--cor-rodape);
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+footer p {
+    margin-bottom: 10px;
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+    .produto {
+        width: 45%;
+    }
+}
+
+/* CELULAR */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    nav {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .inicio h1 {
+        font-size: 2rem;
+    }
+
+    .produto {
+        width: 100%;
+        max-width: 350px;
+    }
 }
 
 /* CARRINHO */
@@ -162,138 +323,4 @@ section h2 {
     justify-content: space-between;
     align-items: center;
     margin-bottom: 10px;
-}
-
-/* FORMULÁRIOS */
-input, select, textarea {
-    width: 100%;
-    padding: 12px;
-    margin-top: 8px;
-    margin-bottom: 20px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-}
-
-textarea {
-    min-height: 120px;
-    resize: vertical;
-}
-
-/* MAPA */
-iframe {
-    max-width: 100%;
-    border-radius: 12px;
-    margin-top: 20px;
-}
-
-/* RODAPÉ */
-footer {
-    background: #333;
-    color: white;
-    text-align: center;
-    padding: 30px;
-}
-
-footer p {
-    margin-bottom: 10px;
-}
-
-/* RESPONSIVIDADE */
-@media (max-width:768px) {
-    header {
-        flex-direction: column;
-        text-align: center;
-        gap: 15px;
-    }
-
-    nav {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .inicio h1 {
-        font-size: 34px;
-    }
-
-    .produto {
-        width: 100%;
-        max-width: 350px;
-    }
-}
-
-.container-custom {
-    max-width: 1200px;
-    margin: auto;
-}
-
-.sobre-centro {
-    text-align: center;
-    padding: 100px 20px;
-    background-color: #ffe0b2;
-}
-
-.sobre-centro h1 {
-    font-size: 48px;
-    margin-bottom: 20px;
-}
-
-.sobre-centro p {
-    font-size: 20px;
-    margin-bottom: 25px;
-}
-
-.total-pedido {
-    text-align: center;
-    font-size: 24px;
-    margin: 20px 0;
-}
-
-.acoes-carrinho {
-    text-align: center;
-    margin-top: 20px;
-}
-
-.tipo-pedido {
-    text-align: center;
-}
-
-.finalizar {
-    text-align: center;
-    margin-top: 30px;
-}
-
-/* EMPRESA */
-
-.empresa-centralizada {
-    max-width: 1000px;
-    margin: 0 auto;
-    text-align: center;
-}
-
-.formulario-centralizado {
-    max-width: 1200px;
-    margin: auto;
-    text-align: center;
-}
-
-.formulario-centralizado .botao {
-    display: block;
-    margin: 20px auto;
-}
-
-.avaliacoes {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    flex-wrap: wrap;
-}
-
-.avaliacao {
-    width: 320px;
-    background: white;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 3px 10px rgba(0,0,0,.12);
-    text-align: center;
 }
